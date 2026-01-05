@@ -1,8 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
 body {
   margin: 0;
-  font-family: Inter, system-ui, sans-serif;
-  background: #f4f6f9;
+  font-family: 'Outfit', sans-serif;
+  background: linear-gradient(to bottom, #f0f4ff, #ffffff);
   color: #1a1f71;
+  min-height: 100vh;
 }
 
 .center {
@@ -28,10 +31,31 @@ body {
   background: #ffffff;
   padding: 28px;
   border-radius: 16px;
-  width: 360px;
+  width: 90%;
+  max-width: 360px;
   border: 1px solid #e0e6ed;
   box-shadow: 0 10px 30px rgba(26, 31, 113, 0.1);
   animation: fadeIn 0.5s ease-out;
+  margin: 0 auto;
+  /* Center on mobile if flex fails or for safety */
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 20px;
+    width: 92%;
+  }
+
+  .center {
+    padding: 16px 0;
+    align-items: flex-start;
+    /* Allow scrolling on small screens if content is tall */
+    padding-top: 40px;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
 }
 
 button {
@@ -116,8 +140,30 @@ select:focus {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  /* Slightly wider min-width for better card look */
   gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+    /* Stack vertically on mobile */
+  }
+
+  .highlight {
+    padding: 16px;
+  }
+
+  .savings-tracker {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .savings-icon {
+    margin-bottom: 4px;
+  }
 }
 
 .benefit {
